@@ -7,8 +7,3 @@ Instrumento interativo via webcam com **MediaPipe HandLandmarker**, **Web Audio 
 - Filtro de histerese por frames para evitar disparos falsos.
 - Escalas: **Dó Maior**, **Pentatônica Maior**, **Menor** e **Acordes (Tríades)**.
 - Motores: **Synth ADSR**, **Sample + Pitch Shift** (`./assets/samples/C4.wav`) e **Web MIDI Out** com botão *Panic*.
-
-## Como rodar localmente
-```bash
-python -m http.server 8080
-# Abra http://localhost:8080

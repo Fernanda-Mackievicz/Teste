@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Synth Studio — Mão Musical Interativa</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Hand Synth Studio</h1>
+          <p>Visão computacional + áudio polifônico e Web MIDI</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="toggleBtn" class="btn btn-primary">Iniciar câmera</button>
+        <button id="panicBtn" class="btn btn-ghost" title="Parar notas ativas">Panic (MIDI)</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card">
+        <div class="stage-header">
+          <span id="statusBadge" class="badge">Aguardando início</span>
+          <div class="telemetry">
+            <span>FPS: <strong id="fpsValue">0</strong></span>
+            <span>Mão: <strong id="handState">—</strong></span>
+          </div>
+        </div>
+
+        <div class="stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="canvas"></canvas>
+          <div id="overlayHint" class="overlay-hint">
+            Clique em <strong>Iniciar câmera</strong> e abaixe os dedos para disparar notas.
+          </div>
+        </div>
+
+        <div class="finger-strip" id="fingerStrip"></div>
+      </section>
+
+      <aside class="controls-card">
+        <h2>Controles</h2>
+
+        <div class="field">
+          <label for="scaleSelect">Escala</label>
+          <select id="scaleSelect">
+            <option value="major">Dó Maior (C4–G4)</option>
+            <option value="pentatonic" selected>Pentatônica Maior</option>
+            <option value="minor">Lá Menor / Harmônica</option>
+            <option value="chordPad">Acordes (Tríades)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="engineSelect">Motor de áudio</label>
+          <select id="engineSelect">
+            <option value="synth" selected>Synth ADSR (Web Audio)</option>
+            <option value="samplePitch">Sample + Pitch Shift (./assets/samples/C4.wav)</option>
+            <option value="midi">Web MIDI Out</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="midiPortSelect">Porta MIDI</label>
+          <select id="midiPortSelect" disabled>
+            <option value="">Nenhuma porta detectada</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="waveSelect">Onda (Synth)</label>
+          <select id="waveSelect">
+            <option value="triangle" selected>Triangle (suave)</option>
+            <option value="sine">Sine (puro)</option>
+            <option value="sawtooth">Sawtooth (brilhante)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="sensitivityRange">Sensibilidade (histerese)</label>
+            <span id="sensitivityVal">3 frames</span>
+          </div>
+          <input id="sensitivityRange" type="range" min="1" max="8" value="3" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="gainRange">Volume</label>
+            <span id="gainVal">75%</span>
+          </div>
+          <input id="gainRange" type="range" min="0" max="100" value="75" />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="sustainToggle" type="checkbox" checked />
+          <span>Modo piano (ignora note-off ao levantar dedo)</span>
+        </label>
+
+        <div class="legend">
+          <strong>Mapeamento padrão:</strong> Polegar, Indicador, Médio, Anelar e Mínimo disparam graus da escala (ou tríades no modo <em>Acordes</em>).
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
